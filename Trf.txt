@@ -1,0 +1,10 @@
+$RuleName = "FIS#graph (pss4_en.exe)"
+$ExePath  = "C:\pssiv v1.9\pss4-client\pss4_en.exe"
+
+if (-not (Get-NetFirewallRule -DisplayName $RuleName -ErrorAction SilentlyContinue)) {
+    New-NetFirewallRule -DisplayName $RuleName `
+        -Direction Inbound `
+        -Program $ExePath `
+        -Profile Domain `
+        -Action Allow | Out-Null
+}
